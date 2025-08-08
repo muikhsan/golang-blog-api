@@ -1,0 +1,58 @@
+syntax = "v1"
+
+info (
+	title:   "Blog API"
+	desc:    "A simple RESTful API for a personal blogging platform"
+	version: "1.0"
+)
+
+type (
+	BlogPost {
+		ID        string   `json:"id"`
+		Title     string   `json:"title"`
+		Content   string   `json:"content"`
+		Category  string   `json:"category"`
+		Tags      []string `json:"tags"`
+		CreatedAt string   `json:"createdAt"`
+		UpdatedAt string   `json:"updatedAt"`
+	}
+	CreatePostRequest {
+		Title    string   `json:"title" validate:"required"`
+		Content  string   `json:"content" validate:"required"`
+		Category string   `json:"category" validate:"required"`
+		Tags     []string `json:"tags"`
+	}
+	UpdatePostRequest {
+		Title    string   `json:"title" validate:"required"`
+		Content  string   `json:"content" validate:"required"`
+		Category string   `json:"category" validate:"required"`
+		Tags     []string `json:"tags"`
+	}
+	GetPostResponse {
+		Post BlogPost `json:"post"`
+	}
+	GetPostsResponse {
+		Posts []BlogPost `json:"posts"`
+	}
+	ErrorResponse {
+		Message string `json:"message"`
+	}
+)
+
+service blog-api {
+	@handler CreatePostHandler
+	post /posts (CreatePostRequest) returns (BlogPost)
+
+	@handler GetPostHandler
+	get /posts/:id returns (BlogPost)
+
+	@handler GetPostsHandler
+	get /posts returns (GetPostsResponse)
+
+	@handler UpdatePostHandler
+	put /posts/:id (UpdatePostRequest) returns (BlogPost)
+
+	@handler DeletePostHandler
+	delete /posts/:id
+}
+

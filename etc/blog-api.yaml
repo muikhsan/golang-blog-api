@@ -1,0 +1,13 @@
+Name: blog-api
+Host: 0.0.0.0
+Port: 8888
+
+Mongo:
+  Url: mongodb://localhost:27017
+  DB: blog_db
+  Collection: posts
+
+Log:
+  ServiceName: blog-api
+  Mode: console
+  Level: info
